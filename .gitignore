@@ -1,0 +1,12 @@
+# Dataset
+dataset/
+
+# Compiled Java files
+out/
+*.class
+
+# VS Code
+.vscode/
+
+# IntelliJ
+.idea/
