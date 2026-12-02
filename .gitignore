@@ -10,3 +10,7 @@ out/
 
 # IntelliJ
 .idea/dataset/creditcard.csv
+creditcard.csv
+dataset/
+out/
+*.class
