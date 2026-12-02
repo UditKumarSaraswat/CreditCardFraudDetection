@@ -9,4 +9,4 @@ out/
 .vscode/
 
 # IntelliJ
-.idea/
+.idea/dataset/creditcard.csv
