@@ -30,9 +30,12 @@ public class Main extends JFrame {
     private int tp, fp, tn, fn;
     private boolean detectionComplete = false;
 
-    private final Color navy = new Color(15, 23, 42);
-    private final Color blue = new Color(37, 99, 235);
-    private final Color background = new Color(241, 245, 249);
+    private final Color navy = new Color(7, 15, 30);
+    private final Color blue = new Color(38, 145, 255);
+    private final Color background = new Color(9, 18, 34);
+    private final Color panelColor = new Color(16, 30, 51);
+    private final Color textColor = new Color(235, 243, 255);
+    private final Color mutedColor = new Color(148, 166, 190);
 
     public Main() {
         setTitle("Intelligent Credit Card Fraud Detection System");
@@ -50,11 +53,11 @@ public class Main extends JFrame {
         header.setBackground(navy);
         header.setBorder(new EmptyBorder(22, 25, 22, 25));
         JLabel title = new JLabel("CREDIT CARD FRAUD DETECTION");
-        title.setFont(new Font("Arial", Font.BOLD, 25));
+        title.setFont(new Font("Segoe UI", Font.BOLD, 26));
         title.setForeground(Color.WHITE);
         JLabel subtitle = new JLabel("Intelligent Transaction Monitoring | Random Forest Algorithm");
-        subtitle.setFont(new Font("Arial", Font.PLAIN, 14));
-        subtitle.setForeground(new Color(191, 219, 254));
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        subtitle.setForeground(new Color(120, 190, 255));
         header.add(title);
         header.add(Box.createVerticalStrut(7));
         header.add(subtitle);
@@ -65,7 +68,12 @@ public class Main extends JFrame {
         JButton train = button("Train Model", new Color(5, 150, 105));
         JButton detect = button("Detect Fraud", new Color(220, 38, 38));
         JButton reports = button("Generate All Reports", new Color(124, 58, 237));
-        actions.add(upload); actions.add(train); actions.add(detect); actions.add(reports);
+        JButton analysis = button("Analysis", new Color(37, 99, 235));
+        actions.add(upload);
+        actions.add(train);
+        actions.add(detect);
+        actions.add(reports);
+        actions.add(analysis);
 
         JPanel cards = new JPanel(new GridLayout(1, 3, 12, 0));
         cards.setBackground(background);
@@ -83,20 +91,21 @@ public class Main extends JFrame {
         top.add(cards, BorderLayout.SOUTH);
 
         JPanel outputCard = new JPanel(new BorderLayout(8, 10));
-        outputCard.setBackground(Color.WHITE);
+        outputCard.setBackground(panelColor);
         outputCard.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240)),
+                BorderFactory.createLineBorder(new Color(35, 65, 100)),
                 new EmptyBorder(16, 18, 16, 18)));
         JLabel outputTitle = new JLabel("SYSTEM OUTPUT & REPORT SUMMARY");
-        outputTitle.setFont(new Font("Arial", Font.BOLD, 16));
-        outputTitle.setForeground(navy);
+        outputTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        outputTitle.setForeground(textColor);
         resultArea = new JTextArea();
         resultArea.setEditable(false);
         resultArea.setLineWrap(true);
         resultArea.setWrapStyleWord(true);
         resultArea.setFont(new Font("Consolas", Font.PLAIN, 13));
-        resultArea.setForeground(new Color(30, 41, 59));
-        resultArea.setBackground(new Color(248, 250, 252));
+        resultArea.setForeground(new Color(190, 215, 245));
+        resultArea.setBackground(new Color(10, 22, 40));
+        resultArea.setCaretColor(Color.WHITE);
         resultArea.setMargin(new Insets(14, 14, 14, 14));
         resultArea.setText("WELCOME TO CREDIT CARD FRAUD DETECTION SYSTEM\n\n"
                 + "1. Upload the credit card CSV dataset.\n"
@@ -115,35 +124,49 @@ public class Main extends JFrame {
         train.addActionListener(e -> trainModel());
         detect.addActionListener(e -> detectFraud());
         reports.addActionListener(e -> generateReports());
+        analysis.addActionListener(e -> openAnalysis());
     }
 
     private JButton button(String text, Color color) {
         JButton b = new JButton(text);
-        b.setFont(new Font("Arial", Font.BOLD, 13));
+        b.setFont(new Font("Segoe UI", Font.BOLD, 13));
         b.setForeground(Color.WHITE);
         b.setBackground(color);
         b.setFocusPainted(false);
-        b.setBorderPainted(false);
+        b.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(color.darker()),
+                new EmptyBorder(10, 15, 10, 15)));
         b.setOpaque(true);
         b.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        b.setPreferredSize(new Dimension(text.length() > 15 ? 205 : 165, 42));
+        b.setPreferredSize(new Dimension(text.length() > 15 ? 205 : 165, 43));
         return b;
     }
 
     private JPanel card(String heading, JLabel value) {
         JPanel p = new JPanel(new BorderLayout(5, 10));
-        p.setBackground(Color.WHITE);
+        p.setBackground(panelColor);
         p.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240)),
-                new EmptyBorder(14, 16, 14, 16)));
+                BorderFactory.createLineBorder(new Color(35, 65, 100)),
+                new EmptyBorder(16, 18, 16, 18)));
         JLabel h = new JLabel(heading);
-        h.setForeground(Color.GRAY);
-        h.setFont(new Font("Arial", Font.BOLD, 11));
-        value.setFont(new Font("Arial", Font.BOLD, 16));
+        h.setForeground(mutedColor);
+        h.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        value.setFont(new Font("Segoe UI", Font.BOLD, 19));
         value.setForeground(blue);
         p.add(h, BorderLayout.NORTH);
         p.add(value, BorderLayout.CENTER);
         return p;
+    }
+
+    private void openAnalysis() {
+        if (selectedDataset == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Please upload the dataset first.",
+                    "Dataset Required", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        new AnalysisDashboard(selectedDataset, model, testingData,
+                tp, fp, tn, fn).setVisible(true);
     }
 
     private void uploadDataset() {
