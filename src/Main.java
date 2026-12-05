@@ -38,7 +38,7 @@ public class Main extends JFrame {
     private final Color mutedColor = new Color(148, 166, 190);
 
     public Main() {
-        setTitle("Intelligent Credit Card Fraud Detection System");
+        setTitle("Credit Card Fraud Detection System");
         setSize(1100, 740);
         setMinimumSize(new Dimension(900, 650));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -55,7 +55,7 @@ public class Main extends JFrame {
         JLabel title = new JLabel("CREDIT CARD FRAUD DETECTION");
         title.setFont(new Font("Segoe UI", Font.BOLD, 26));
         title.setForeground(Color.WHITE);
-        JLabel subtitle = new JLabel("Intelligent Transaction Monitoring | Random Forest Algorithm");
+        JLabel subtitle = new JLabel("Transaction Monitoring | Random Forest Algorithm");
         subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         subtitle.setForeground(new Color(120, 190, 255));
         header.add(title);
